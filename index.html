@@ -67,7 +67,12 @@
   }
   .hero .wrap { position: relative; z-index: 1; }
 
-  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+  .hero-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap;
+    margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .13);
+  }
   .eyebrow {
     margin: 0 0 10px;
     font-size: .76rem;
@@ -78,7 +83,7 @@
   }
   .hero h1 {
     margin: 0;
-    font-size: clamp(2.05rem, 4.6vw, 3rem);
+    font-size: clamp(2.05rem, 5vw, 3.25rem);
     line-height: 1.04;
     letter-spacing: -.025em;
     font-weight: 800;
@@ -341,6 +346,76 @@
     color: var(--muted);
   }
 
+  /* ---------- MODAL RAPPORT ---------- */
+  .modal[hidden] { display: none; }
+  .modal {
+    position: fixed; inset: 0; z-index: 60;
+    display: grid; place-items: center;
+    padding: 18px;
+  }
+  .modal-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(8, 15, 30, .62);
+    backdrop-filter: blur(4px);
+  }
+  .modal-card {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 10px;
+    width: min(760px, 100%);
+    max-height: calc(100vh - 36px);
+    padding: 20px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px -20px rgba(2, 6, 23, .55);
+    animation: modal-in .18s ease-out;
+  }
+  @keyframes modal-in {
+    from { opacity: 0; transform: translateY(8px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .modal-card { animation: none; } }
+
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .modal-head h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.01em; }
+  .modal-head p { margin: 3px 0 0; font-size: .82rem; color: var(--muted); }
+  .icon-btn {
+    appearance: none; flex: none;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    color: var(--soft);
+    font: 600 1rem/1 "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .icon-btn:hover { background: #eef2f7; color: var(--ink); }
+  #report-text {
+    width: 100%; flex: 1 1 auto;
+    min-height: 320px; max-height: 58vh;
+    resize: vertical;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f8fafc;
+    color: var(--ink);
+    font: 500 .84rem/1.55 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    white-space: pre-wrap;
+  }
+  #report-text:focus { outline: 2px solid #0d9488; outline-offset: 1px; }
+  .modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+  .modal-status { margin-right: auto; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  .modal-status.ok { color: #0f766e; }
+  .btn-primary {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    border-color: transparent;
+    padding: 9px 18px;
+    font-size: .84rem;
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #0d9488, #115e59); border-color: transparent; }
+  body.modal-open { overflow: hidden; }
+
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 860px) {
     .overview { grid-template-columns: repeat(2, 1fr); }
@@ -367,7 +442,7 @@
     body { background: #fff; }
     .wrap { width: 100%; }
     .hero { padding: 22px 0 42px; }
-    .actions { display: none !important; }
+    .hero-toolbar, .modal { display: none !important; }
     .overview { margin-top: -30px; margin-bottom: 16px; }
     .session { box-shadow: none; margin-bottom: 16px; }
     .stat, .note { box-shadow: none; }
@@ -380,13 +455,23 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <p class="eyebrow">Programme maison · 2 séances</p>
-        <h1>Renforcement des genoux</h1>
-      </div>
+    <p class="eyebrow">Programme maison · 2 séances</p>
+    <h1>Renforcement des genoux</h1>
+    <p class="lede">Deux séances complémentaires à alterner dans la semaine, à construire avec le matériel maison : banc, kettlebells 4 &amp; 8 kg, élastique 20 kg et haltère 15 kg.</p>
+    <ul class="gear" aria-label="Matériel disponible">
+      <li>Banc</li>
+      <li>Kettlebell 4 kg</li>
+      <li>Kettlebell 8 kg</li>
+      <li>Élastique 20 kg</li>
+      <li>Haltère 15 kg</li>
+    </ul>
+    <div class="hero-toolbar">
+      <span class="pill" id="global-progress">32 séries à cocher</span>
       <div class="actions">
-        <span class="pill" id="global-progress">32 séries à cocher</span>
+        <button class="btn" id="open-report" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+          Rapport
+        </button>
         <button class="btn" id="print-page" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           Imprimer / PDF
@@ -397,14 +482,6 @@
         </button>
       </div>
     </div>
-    <p class="lede">Deux séances complémentaires à alterner dans la semaine, à construire avec le matériel maison : banc, kettlebells 4 &amp; 8 kg, élastique 20 kg et haltère 15 kg.</p>
-    <ul class="gear" aria-label="Matériel disponible">
-      <li>Banc</li>
-      <li>Kettlebell 4 kg</li>
-      <li>Kettlebell 8 kg</li>
-      <li>Élastique 20 kg</li>
-      <li>Haltère 15 kg</li>
-    </ul>
   </div>
 </header>
 
@@ -456,7 +533,7 @@
 
     <ol class="exercises">
 
-      <li class="ex warmup">
+      <li class="ex warmup" data-name="Pas latéraux avec élastique" data-load="Élastique 20 kg" data-per-set="15" data-unit="pas">
         <div class="ex-main">
           <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
           <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
@@ -472,7 +549,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="TKE bands (Terminal Knee Extension)" data-load="Élastique 20 kg" data-per-set="30">
         <div class="ex-main">
           <div class="ex-top"><span class="num">1</span><h3>TKE bands <span class="en">Terminal Knee Extension</span></h3></div>
           <p class="cue">Élastique fixé devant soi, partir genou fléchi puis tendre complètement le genou contre la bande ; verrouiller 1 seconde en fin de mouvement.</p>
@@ -491,7 +568,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Spanish squat" data-load="Élastique 20 kg" data-per-set="12">
         <div class="ex-main">
           <div class="ex-top"><span class="num">2</span><h3>Spanish squat</h3></div>
           <p class="cue">Élastique au-dessus des genoux, reculer les hanches en gardant les tibias verticaux ; descendre sous contrôle et pousser les genoux vers l'extérieur.</p>
@@ -510,7 +587,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Goblet squat" data-load="Haltère 15 kg" data-per-set="10">
         <div class="ex-main">
           <div class="ex-top"><span class="num">3</span><h3>Goblet squat</h3></div>
           <p class="cue">Haltère tenu contre la poitrine, descente profonde et contrôlée, talons au sol. Tu avais noté 3 × 10 : garde 2 séries ici, passe à 3 si c'est facile.</p>
@@ -526,7 +603,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Bulgarian split squat" data-load="Banc · Kettlebell 8 kg ou haltère 15 kg" data-per-set="20">
         <div class="ex-main">
           <div class="ex-top"><span class="num">4</span><h3>Bulgarian split squat</h3></div>
           <p class="cue">Pied arrière posé sur le banc, genou avant dans l'axe du pied : descente lente sur 2–3 secondes puis remontée contrôlée.</p>
@@ -546,7 +623,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Hip thrust" data-load="Banc · Haltère 15 kg" data-per-set="12">
         <div class="ex-main">
           <div class="ex-top"><span class="num">5</span><h3>Hip thrust <span class="en">sur banc</span></h3></div>
           <p class="cue">Haut du dos posé sur le banc, haltère sur les hanches : pousser jusqu'à l'alignement épaules–bassin–genoux, pause 1 seconde en haut.</p>
@@ -566,7 +643,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Wall sit + calf raises" data-load="Poids du corps" data-type="time" data-sec-min="45" data-sec-max="55">
         <div class="ex-main">
           <div class="ex-top"><span class="num">6</span><h3>Wall sit + calf raises</h3></div>
           <p class="cue">Chaise contre le mur, cuisses parallèles au sol, dos plaqué : tenir 30–40 secondes, puis enchaîner aussitôt 15 secondes de montées sur la pointe des pieds.</p>
@@ -582,7 +659,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Tibialis raise with kettlebell" data-load="Kettlebell 4 kg (ou 8 kg)" data-per-set="30">
         <div class="ex-main">
           <div class="ex-top"><span class="num">7</span><h3>Tibialis raise with kettlebell</h3></div>
           <p class="cue">Dos au mur ou assis, kettlebell calé sur l'avant du pied, talon au sol : ramener la pointe de pied vers le tibia lentement.</p>
@@ -634,7 +711,7 @@
 
     <ol class="exercises">
 
-      <li class="ex warmup">
+      <li class="ex warmup" data-name="Pas latéraux avec élastique" data-load="Élastique 20 kg" data-per-set="15" data-unit="pas">
         <div class="ex-main">
           <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
           <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
@@ -650,7 +727,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Hip flexor kick" data-load="Élastique 20 kg" data-per-set="24">
         <div class="ex-main">
           <div class="ex-top"><span class="num">1</span><h3>Hip flexor kick</h3></div>
           <p class="cue">Debout, élastique fixé derrière soi : monter la jambe vers l'avant en gardant le buste gainé, puis redescendre lentement.</p>
@@ -669,7 +746,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Clamshells" data-load="Élastique 20 kg" data-per-set="30">
         <div class="ex-main">
           <div class="ex-top"><span class="num">2</span><h3>Clamshells</h3></div>
           <p class="cue">Allongé sur le côté, genoux fléchis et élastique au-dessus des genoux : ouvrir le genou du haut sans faire rouler le bassin.</p>
@@ -688,7 +765,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Romanian deadlift (RDL)" data-load="Kettlebell 8 kg (ou haltère 15 kg)" data-per-set="12">
         <div class="ex-main">
           <div class="ex-top"><span class="num">3</span><h3>Romanian deadlift <span class="en">RDL</span></h3></div>
           <p class="cue">Jambes presque tendues, charnière de hanches avec le dos neutre : descendre le kettlebell le long des jambes, puis remonter en serrant les fessiers.</p>
@@ -704,7 +781,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Hip abduction bench dynamic" data-load="Banc (+ élastique 20 kg en option)" data-per-set="24">
         <div class="ex-main">
           <div class="ex-top"><span class="num">4</span><h3>Hip abduction bench dynamic</h3></div>
           <p class="cue">En appui latéral sur le banc, monter la jambe supérieure de façon contrôlée sans basculer le bassin, puis redescendre sans la poser.</p>
@@ -724,7 +801,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Hip abduction bench static (Copenhagen plank)" data-load="Banc" data-type="time" data-sec-min="40" data-sec-max="60">
         <div class="ex-main">
           <div class="ex-top"><span class="num">5</span><h3>Hip abduction bench static <span class="en">(Copenhagen plank)</span></h3></div>
           <p class="cue">Jambe supérieure posée sur le banc, bassin aligné et gainé : tenir la position sans laisser la hanche s'affaisser.</p>
@@ -743,7 +820,7 @@
         </div>
       </li>
 
-      <li class="ex">
+      <li class="ex" data-name="Hamstring iso hold band" data-load="Élastique 20 kg" data-type="time" data-sec-min="60" data-sec-max="60">
         <div class="ex-main">
           <div class="ex-top"><span class="num">6</span><h3>Hamstring iso hold band</h3></div>
           <p class="cue">Allongé sur le ventre, élastique tendu devant soi : tirer l'élastique en fléchissant le genou contre la résistance et tenir la contraction à mi-course pendant 30 secondes, puis changer de jambe.</p>
@@ -763,7 +840,7 @@
         </div>
       </li>
 
-      <li class="ex optional">
+      <li class="ex optional" data-name="Squat + lunge combo" data-load="Kettlebell 4–8 kg ou poids du corps" data-per-set="16">
         <div class="ex-main">
           <div class="ex-top"><span class="num">7</span><h3>Squat + lunge combo</h3></div>
           <p class="cue">Enchaîner un squat puis une fente par jambe de façon fluide, sans temps de pause entre les deux mouvements.</p>
@@ -830,6 +907,28 @@
   Séances A &amp; B · Renforcement des genoux · Les cases cochées restent enregistrées dans ce navigateur.
 </footer>
 
+<!-- ================= MODAL RAPPORT ================= -->
+<div class="modal" id="report-modal" hidden>
+  <div class="modal-backdrop" data-close-report></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="report-title">Rapport de séance</h2>
+        <p>Généré à partir des séries cochées. Copie-le pour le coller où tu veux (notes, carnet, message…).</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-report aria-label="Fermer le rapport">✕</button>
+    </div>
+    <textarea id="report-text" readonly spellcheck="false" aria-label="Texte du rapport"></textarea>
+    <div class="modal-foot">
+      <span class="modal-status" id="report-status" role="status"></span>
+      <button class="btn btn-primary" id="copy-report" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copier le rapport
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var KEY = 'genoux-programme-v1';
@@ -884,6 +983,168 @@
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
 
   refresh();
+
+  /* ---------- Rapport de séance ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtSec(sec) {
+    sec = Math.round(sec);
+    if (sec < 60) return sec + ' s';
+    var m = Math.floor(sec / 60), r = sec % 60;
+    return r ? m + ' min ' + r + ' s' : m + ' min';
+  }
+
+  function fmtRange(lo, hi) {
+    lo = Math.round(lo); hi = Math.round(hi);
+    if (lo === hi) return fmtSec(lo);
+    if (hi < 120) return lo + '–' + hi + ' s';
+    if (lo % 60 === 0 && hi % 60 === 0) return (lo / 60) + '–' + (hi / 60) + ' min';
+    return fmtSec(lo) + ' – ' + fmtSec(hi);
+  }
+
+  function cleanText(el) {
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function buildReport() {
+    var now = new Date();
+    var dateTxt = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    dateTxt = dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1);
+
+    var out = [];
+    out.push("RAPPORT D'ENTRAÎNEMENT — RENFORCEMENT DES GENOUX");
+    out.push(dateTxt + ' à ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()));
+    out.push('');
+
+    var anyDone = boxes.some(function (b) { return b.checked; });
+    if (!anyDone) {
+      out.push("Aucune série cochée pour l'instant — coche tes séries puis rouvre ce rapport.");
+      return out.join('\n');
+    }
+
+    var gSets = 0, gSetsTotal = 0, gReps = 0, gLo = 0, gHi = 0;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.session'), function (session) {
+      var title = cleanText(session.querySelector('.session-title h2'));
+      out.push(title.toUpperCase());
+      out.push('');
+
+      var sSets = 0, sSetsTotal = 0, sReps = 0, sLo = 0, sHi = 0;
+      var lines = [];
+
+      Array.prototype.forEach.call(session.querySelectorAll('.ex'), function (ex) {
+        var exBoxes = Array.prototype.slice.call(ex.querySelectorAll('input[data-key]'));
+        var checked = exBoxes.filter(function (b) { return b.checked; });
+        sSetsTotal += exBoxes.length;
+        if (!checked.length) return;
+
+        var n = checked.length;
+        var total = exBoxes.length;
+        sSets += n;
+
+        var name = ex.getAttribute('data-name') || '';
+        var load = ex.getAttribute('data-load') || '';
+        var vol = '';
+
+        if (ex.getAttribute('data-type') === 'time') {
+          var lo = parseFloat(ex.getAttribute('data-sec-min') || '0') * n;
+          var hi = parseFloat(ex.getAttribute('data-sec-max') || '0') * n;
+          sLo += lo; sHi += hi;
+          vol = fmtRange(lo, hi);
+        } else {
+          var per = parseFloat(ex.getAttribute('data-per-set') || '0');
+          var unit = ex.getAttribute('data-unit') || 'répétitions';
+          var repsDone = per * n;
+          sReps += repsDone;
+          vol = repsDone + ' ' + unit;
+        }
+
+        var labels = checked.map(function (b) {
+          var s = b.closest('label').querySelector('span');
+          return s ? s.textContent.trim() : '';
+        }).filter(Boolean).join(', ');
+        var setsTxt = n + '/' + total + ' série' + (n > 1 ? 's' : '') + (n < total && labels ? ' (' + labels + ')' : '');
+
+        lines.push('• ' + name + ' — ' + setsTxt + (vol ? ' · ' + vol : '') + (load ? ' · ' + load : ''));
+      });
+
+      if (!lines.length) {
+        out.push('Aucune série cochée.');
+      } else {
+        out.push(lines.join('\n'));
+      }
+      out.push('');
+
+      gSets += sSets; gSetsTotal += sSetsTotal; gReps += sReps; gLo += sLo; gHi += sHi;
+    });
+
+    var totalParts = [gSets + '/' + gSetsTotal + ' séries'];
+    if (gReps > 0) totalParts.push(gReps + ' répétitions');
+    if (gHi > 0) totalParts.push('isométries ' + fmtRange(gLo, gHi));
+    out.push('TOTAL : ' + totalParts.join(' · '));
+
+    return out.join('\n');
+  }
+
+  var modal = document.getElementById('report-modal');
+  var reportArea = document.getElementById('report-text');
+  var reportStatus = document.getElementById('report-status');
+  var openReport = document.getElementById('open-report');
+  var copyReport = document.getElementById('copy-report');
+  var lastFocused = null;
+
+  function setStatus(msg, ok) {
+    reportStatus.textContent = msg;
+    reportStatus.classList.toggle('ok', !!ok);
+  }
+
+  function showReport() {
+    reportArea.value = buildReport();
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    setStatus('', false);
+    reportArea.scrollTop = 0;
+    copyReport.focus();
+  }
+
+  function hideReport() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    setStatus('', false);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  if (openReport) openReport.addEventListener('click', showReport);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close-report]'), function (el) {
+    el.addEventListener('click', hideReport);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) hideReport();
+  });
+
+  if (copyReport) {
+    copyReport.addEventListener('click', function () {
+      var text = reportArea.value;
+
+      function done() { setStatus('Rapport copié ✓', true); }
+
+      function fallback() {
+        reportArea.focus();
+        reportArea.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        if (ok) { done(); }
+        else { setStatus('Copie auto impossible : texte sélectionné, fais Ctrl+C.', false); }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
 })();
 </script>
 </body>
