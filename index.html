@@ -273,6 +273,19 @@
   .video:hover { border-color: var(--c); transform: translateY(-1px); }
   .video svg { width: 11px; height: 11px; fill: currentColor; }
 
+  .info-btn {
+    appearance: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    font: inherit; font-size: .74rem; font-weight: 700;
+    color: #0f766e; background: #f0fdfa;
+    border: 1px solid transparent;
+    padding: 4px 11px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap;
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .info-btn:hover { border-color: #14b8a6; background: #ccfbf1; transform: translateY(-1px); }
+  .info-btn svg { width: 12px; height: 12px; }
+
   .ex-side {
     display: flex; flex-direction: column; align-items: flex-end;
     gap: 5px; text-align: right;
@@ -416,6 +429,37 @@
   .btn-primary:hover { background: linear-gradient(135deg, #0d9488, #115e59); border-color: transparent; }
   body.modal-open { overflow: hidden; }
 
+  .info-card { width: min(680px, 100%); max-height: calc(100vh - 36px); }
+  .info-kicker {
+    margin: 0 0 3px;
+    font-size: .68rem; font-weight: 700; letter-spacing: .11em;
+    text-transform: uppercase; color: #0d9488;
+  }
+  .info-body {
+    display: flex; flex-direction: column; gap: 14px;
+    overflow-y: auto; padding-right: 4px; min-height: 0;
+  }
+  .info-section h3 {
+    margin: 0 0 7px;
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: #0f766e;
+  }
+  .info-section ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .info-section li {
+    position: relative; padding-left: 20px;
+    font-size: .88rem; line-height: 1.5; color: #334155;
+  }
+  .info-section li::before {
+    content: ""; position: absolute; left: 4px; top: .5em;
+    width: 6px; height: 6px; border-radius: 50%; background: #14b8a6;
+  }
+  .info-avoid {
+    background: #fff7ed; border: 1px solid #fed7aa;
+    border-radius: 12px; padding: 11px 14px;
+  }
+  .info-avoid h3 { color: #c2410c; }
+  .info-avoid p { margin: 0; font-size: .86rem; line-height: 1.5; color: #7c2d12; }
+
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 860px) {
     .overview { grid-template-columns: repeat(2, 1fr); }
@@ -537,7 +581,7 @@
         <div class="ex-main">
           <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
           <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
-          <div class="tags"><span class="tag">Élastique 20 kg</span><span class="tag">Échauffement</span></div>
+          <div class="tags"><span class="tag">Élastique 20 kg</span><span class="tag">Échauffement</span><button class="info-btn" type="button" data-info="warmup" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 15 <small>pas</small></div>
@@ -556,7 +600,7 @@
           <div class="tags">
             <span class="tag">Élastique 20 kg</span>
             <a class="video" href="https://www.youtube.com/watch?v=eXhCaxOZDg8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="tke" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 15 <small>/ jambe</small></div>
@@ -575,7 +619,7 @@
           <div class="tags">
             <span class="tag">Élastique 20 kg</span>
             <a class="video" href="https://www.youtube.com/shorts/dQrj-U99DNw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="spanish" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 12</div>
@@ -591,7 +635,7 @@
         <div class="ex-main">
           <div class="ex-top"><span class="num">3</span><h3>Goblet squat</h3></div>
           <p class="cue">Haltère tenu contre la poitrine, descente profonde et contrôlée, talons au sol. Tu avais noté 3 × 10 : garde 2 séries ici, passe à 3 si c'est facile.</p>
-          <div class="tags"><span class="tag">Haltère 15 kg</span></div>
+          <div class="tags"><span class="tag">Haltère 15 kg</span><button class="info-btn" type="button" data-info="goblet" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 10 <small>@ 15 kg</small></div>
@@ -611,7 +655,7 @@
             <span class="tag">Banc</span>
             <span class="tag">Kettlebell 8 kg ou haltère 15 kg</span>
             <a class="video" href="https://www.youtube.com/shorts/iO0unBa3vW0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="bulgarian" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 10 <small>/ jambe</small></div>
@@ -631,7 +675,7 @@
             <span class="tag">Banc</span>
             <span class="tag">Haltère 15 kg</span>
             <a class="video" href="https://www.youtube.com/shorts/K9gJqs0ZyxY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="hipthrust" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 12 <small>@ 15 kg</small></div>
@@ -647,7 +691,7 @@
         <div class="ex-main">
           <div class="ex-top"><span class="num">6</span><h3>Wall sit + calf raises</h3></div>
           <p class="cue">Chaise contre le mur, cuisses parallèles au sol, dos plaqué : tenir 30–40 secondes, puis enchaîner aussitôt 15 secondes de montées sur la pointe des pieds.</p>
-          <div class="tags"><span class="tag">Poids du corps</span><span class="tag">Élastique 20 kg en option</span></div>
+          <div class="tags"><span class="tag">Poids du corps</span><span class="tag">Élastique 20 kg en option</span><button class="info-btn" type="button" data-info="wallsit" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 30–40 s <small>+ 15 s</small></div>
@@ -666,7 +710,7 @@
           <div class="tags">
             <span class="tag">Kettlebell 4 kg (ou 8 kg)</span>
             <a class="video" href="https://www.youtube.com/shorts/_MN8NJSKSCo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="tibialis" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 15 <small>/ jambe</small></div>
@@ -715,7 +759,7 @@
         <div class="ex-main">
           <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
           <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
-          <div class="tags"><span class="tag">Élastique 20 kg</span><span class="tag">Échauffement</span></div>
+          <div class="tags"><span class="tag">Élastique 20 kg</span><span class="tag">Échauffement</span><button class="info-btn" type="button" data-info="warmup" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 15 <small>pas</small></div>
@@ -734,7 +778,7 @@
           <div class="tags">
             <span class="tag">Élastique 20 kg</span>
             <a class="video" href="https://www.youtube.com/watch?v=55mLTt7ARCM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="hipflexor" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 12 <small>/ jambe</small></div>
@@ -753,7 +797,7 @@
           <div class="tags">
             <span class="tag">Élastique 20 kg</span>
             <a class="video" href="https://www.youtube.com/watch?v=3Sil-gZHwO4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="clamshell" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 15 <small>/ côté</small></div>
@@ -769,7 +813,7 @@
         <div class="ex-main">
           <div class="ex-top"><span class="num">3</span><h3>Romanian deadlift <span class="en">RDL</span></h3></div>
           <p class="cue">Jambes presque tendues, charnière de hanches avec le dos neutre : descendre le kettlebell le long des jambes, puis remonter en serrant les fessiers.</p>
-          <div class="tags"><span class="tag">Kettlebell 8 kg (ou haltère 15 kg)</span></div>
+          <div class="tags"><span class="tag">Kettlebell 8 kg (ou haltère 15 kg)</span><button class="info-btn" type="button" data-info="rdl" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 12 <small>@ 8 kg</small></div>
@@ -789,7 +833,7 @@
             <span class="tag">Banc</span>
             <span class="tag">Élastique 20 kg en option</span>
             <a class="video" href="https://www.youtube.com/shorts/L9yXuHgmTJU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="hipabd" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 12 <small>/ côté</small></div>
@@ -808,7 +852,7 @@
           <div class="tags">
             <span class="tag">Banc</span>
             <a class="video" href="https://www.youtube.com/watch?v=aS_x_Lf-W8E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
-          </div>
+          <button class="info-btn" type="button" data-info="copenhagen" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 20–30 s <small>/ côté</small></div>
@@ -828,7 +872,7 @@
             <span class="tag">Élastique 20 kg</span>
             <a class="video" href="https://www.youtube.com/watch?v=1afeyT4eygo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Variante 1</a>
             <a class="video" href="https://www.youtube.com/watch?v=hBY9ffW73BM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Variante 2</a>
-          </div>
+          <button class="info-btn" type="button" data-info="hamiso" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 30 s <small>/ jambe</small></div>
@@ -844,7 +888,7 @@
         <div class="ex-main">
           <div class="ex-top"><span class="num">7</span><h3>Squat + lunge combo</h3></div>
           <p class="cue">Enchaîner un squat puis une fente par jambe de façon fluide, sans temps de pause entre les deux mouvements.</p>
-          <div class="tags"><span class="tag opt">Optionnel</span><span class="tag">Kettlebell 4–8 kg ou poids du corps</span></div>
+          <div class="tags"><span class="tag opt">Optionnel</span><span class="tag">Kettlebell 4–8 kg ou poids du corps</span><button class="info-btn" type="button" data-info="combo" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button></div>
         </div>
         <div class="ex-side">
           <div class="dose">2 × 8 <small>/ jambe</small></div>
@@ -925,6 +969,34 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         Copier le rapport
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL INFO EXERCICE ================= -->
+<div class="modal" id="info-modal" hidden>
+  <div class="modal-backdrop" data-close-info></div>
+  <div class="modal-card info-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="modal-head">
+      <div>
+        <p class="info-kicker">Conseils techniques</p>
+        <h2 id="info-title">Exercice</h2>
+        <p id="info-sub"></p>
+      </div>
+      <button class="icon-btn" id="info-close" type="button" data-close-info aria-label="Fermer les conseils">✕</button>
+    </div>
+    <div class="info-body" id="info-body">
+      <section class="info-section">
+        <h3>Pour bien faire</h3>
+        <ul id="info-tips"></ul>
+      </section>
+      <section class="info-section info-avoid">
+        <h3>À éviter</h3>
+        <p id="info-avoid"></p>
+      </section>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" type="button" data-close-info>Fermer</button>
     </div>
   </div>
 </div>
@@ -1119,10 +1191,6 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-close-report]'), function (el) {
     el.addEventListener('click', hideReport);
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modal.hidden) hideReport();
-  });
-
   if (copyReport) {
     copyReport.addEventListener('click', function () {
       var text = reportArea.value;
@@ -1145,6 +1213,235 @@
       }
     });
   }
+
+  /* ---------- Conseils par exercice ---------- */
+  var INFO = {
+    warmup: {
+      title: "Pas latéraux avec élastique",
+      sub: "Échauffement · Élastique 20 kg",
+      tips: [
+        "Place l'élastique juste au-dessus des genoux (plus facile) ou autour des chevilles (plus difficile).",
+        "Reste en demi-squat pendant tout l'exercice : genoux fléchis, hanches un peu en arrière, buste droit, abdos gainés.",
+        "Avance par pas latéraux lents et contrôlés : le pied meneur s'écarte, le pied suiveur se rapproche sans jamais coller les pieds, pour garder la tension.",
+        "Pousse activement les genoux vers l'extérieur contre l'élastique à chaque pas, orteils dirigés vers l'avant.",
+        "Compte 15 pas d'un côté puis reviens de l'autre pour solliciter les deux hanches."
+      ],
+      avoid: "Ne te redresse pas complètement, ne laisse pas les genoux se rapprocher vers l'intérieur et ne sautille pas : reste bas, lent et sous tension."
+    },
+    tke: {
+      title: "TKE bands (Terminal Knee Extension)",
+      sub: "Élastique 20 kg",
+      tips: [
+        "Fixe l'élastique devant toi à hauteur de genou sur un point bien stable, et passe-le derrière le genou (un peu au-dessus du creux du genou pour qu'il ne glisse pas).",
+        "Recule pour créer une tension légère : le pied reste à plat, le genou part légèrement fléchi (environ 20–30°), la jambe d'appui légèrement en avant pour l'équilibre.",
+        "Contracte le quadriceps pour tendre complètement le genou contre l'élastique, sans cambrer ni reculer les hanches.",
+        "Marque 1 à 2 secondes en fin d'extension en serrant fort le quadriceps, puis reviens lentement (environ 2 s) en résistant à l'élastique.",
+        "Le mouvement se passe uniquement au genou : buste droit, hanches immobiles."
+      ],
+      avoid: "Pas de talon qui se décolle, pas d'élan ni de recul du bassin, et pas d'hyperextension forcée : cherche une contraction ferme, pas un à-coup."
+    },
+    spanish: {
+      title: "Spanish squat",
+      sub: "Élastique 20 kg",
+      tips: [
+        "Passe l'élastique derrière les genoux, juste sous le pli du genou, et fixe-le devant à hauteur de genou sur un point stable ; recule jusqu'à ce qu'il soit bien tendu.",
+        "Assieds-toi vers l'arrière comme dans une chaise, en laissant l'élastique maintenir les tibias verticaux ; le buste reste droit.",
+        "Descends jusqu'à ce que les cuisses soient proches de l'horizontale (ou moins profond selon tes genoux), genoux dans l'axe des pieds et poussés vers l'extérieur.",
+        "Remonte en poussant dans le talon et le milieu du pied, en poussant l'arrière des genoux contre l'élastique.",
+        "Respire : inspire en descendant, souffle en remontant, sans bloquer la respiration."
+      ],
+      avoid: "Si les tibias partent vers l'avant ou si tu sens que tu vas basculer, recule-toi davantage : l'élastique doit vraiment te retenir par les genoux. Réduis l'amplitude si les genoux tirent."
+    },
+    goblet: {
+      title: "Goblet squat",
+      sub: "Haltère 15 kg",
+      tips: [
+        "Tiens l'haltère contre la poitrine, coudes serrés vers le bas, pieds écartés largeur de hanches, pointes légèrement ouvertes.",
+        "Inspire, gaine les abdos, puis descends en poussant les hanches en arrière et les genoux vers l'extérieur, dans l'axe des orteils.",
+        "Descends aussi bas que possible en gardant les talons au sol et le dos neutre : les coudes passent à l'intérieur des genoux en bas.",
+        "Remonte en poussant dans tout le pied (talon et milieu du pied), sans laisser les genoux se rapprocher.",
+        "Marque 1 seconde en bas pour contrôler la position, puis souffle en remontant."
+      ],
+      avoid: "Ne laisse pas les genoux s'effondrer vers l'intérieur, les talons se décoller ou le bas du dos s'arrondir en bas : mieux vaut descendre un peu moins avec un dos neutre."
+    },
+    bulgarian: {
+      title: "Bulgarian split squat",
+      sub: "Banc · Kettlebell 8 kg ou haltère 15 kg",
+      tips: [
+        "Pose le dessus du pied arrière (lacets) à plat sur le banc, et place le pied avant 2 à 3 pas devant, légèrement décalé sur le côté (imagine deux rails, pas une corde raide).",
+        "Garde le pied avant bien à plat et le genou dans l'axe des orteils : c'est la jambe avant qui fait tout le travail.",
+        "Gaine le tronc et descends droit, ou avec une légère inclinaison du buste vers l'avant pour cibler davantage les fessiers, sur 2 à 3 secondes.",
+        "Remonte en poussant dans le talon et le milieu du pied avant ; le pied arrière ne sert qu'à l'équilibre.",
+        "Charge : tiens le kettlebell ou l'haltère contre la poitrine à deux mains, ou d'une main du côté opposé à la jambe avant."
+      ],
+      avoid: "Ne pousse pas sur le pied arrière pour te relever, ne monte pas sur les orteils et ne laisse pas le genou avant s'effondrer vers l'intérieur. Si tu es trop près du banc, avance le pied avant."
+    },
+    hipthrust: {
+      title: "Hip thrust sur banc",
+      sub: "Banc · Haltère 15 kg",
+      tips: [
+        "Cale le haut du dos sur le bord du banc (au niveau des omoplates), pieds à plat largeur de hanches ; en haut, tes tibias doivent être proches de la verticale.",
+        "Pose l'haltère sur les hanches, rentre légèrement le menton, abaisse les côtes et gaine les abdos.",
+        "Pousse dans tout le pied pour monter les hanches jusqu'à l'alignement épaules–bassin–genoux.",
+        "En haut, serre fort les fessiers et fais une légère rétroversion du bassin (ramène le pubis vers le nombril), sans cambrer le bas du dos ; tiens 1 seconde.",
+        "Redescends lentement et avec contrôle, jusqu'à effleurer le sol si tu enchaînes."
+      ],
+      avoid: "Ne monte pas plus haut en cambrant les lombaires et ne pousse pas sur la nuque : si tu sens le bas du dos, arrête la montée à l'alignement et serre davantage les fessiers."
+    },
+    wallsit: {
+      title: "Wall sit + calf raises",
+      sub: "Poids du corps · Élastique 20 kg en option",
+      tips: [
+        "Colle le dos et les épaules au mur, avance les pieds d'environ 40–50 cm, largeur de hanches, pointes légèrement ouvertes.",
+        "Glisse jusqu'à ce que les cuisses soient parallèles au sol (ou un peu plus haut si les genoux tirent), genoux au-dessus des chevilles et dans l'axe des orteils.",
+        "Ne pose pas les mains sur les cuisses : bras le long du mur ou sur la poitrine, dos plaqué, abdos gainés, respire régulièrement.",
+        "Calf raises : décolle les talons en poussant sur la pointe des pieds, monte le plus haut possible, marque 1 seconde en haut puis redescends lentement sans laisser les talons claquer.",
+        "L'élastique placé au-dessus des genoux peut t'aider à les garder poussés vers l'extérieur."
+      ],
+      avoid: "Ne laisse pas les genoux s'effondrer vers l'intérieur ou partir devant les orteils, et ne bloque pas ta respiration pendant la tenue : mieux vaut une chaise un peu plus haute tenue proprement."
+    },
+    tibialis: {
+      title: "Tibialis raise with kettlebell",
+      sub: "Kettlebell 4 kg (ou 8 kg)",
+      tips: [
+        "Deux options : assis sur le banc avec les pieds dans le vide, ou debout dos au mur. Cale la poignée du kettlebell sur le dessus du pied, près des orteils, et sécurise-la avec la main au début.",
+        "Pars de la pointe de pied tendue vers le bas (étirement), puis ramène les orteils vers le tibia le plus haut possible.",
+        "Marque 1 seconde en haut en serrant le muscle devant le tibia.",
+        "Redescends lentement (2 à 3 secondes) jusqu'à la position étirée : seule la cheville bouge, la jambe reste immobile.",
+        "Commence avec le kettlebell de 4 kg et passe à 8 kg quand les 15 répétitions sont propres, sans élan."
+      ],
+      avoid: "Pas d'élan ni de mouvement de jambe, et ne force pas si tu sens une douleur vive sur le dessus du pied ou la cheville : repositionne la poignée ou allège. Pieds nus ou chaussures plates aident à garder la poignée."
+    },
+    hipflexor: {
+      title: "Hip flexor kick",
+      sub: "Élastique 20 kg",
+      tips: [
+        "Debout près d'un mur ou d'un appui pour l'équilibre, élastique fixé derrière toi à un point bas et passé autour d'une cheville.",
+        "Gaine les abdos et grandis-toi sur la jambe d'appui, bassin neutre, sans te pencher en arrière.",
+        "Monte la jambe vers l'avant en fléchissant la hanche (genou vers la poitrine), buste droit, sans cambrer le bas du dos.",
+        "Marque un court instant en haut, puis redescends lentement (2 à 3 secondes) en résistant à l'élastique.",
+        "Garde le genou dans l'axe, pas vers l'extérieur, et alterne les jambes ou fais une jambe puis l'autre."
+      ],
+      avoid: "Ne prends pas d'élan en balançant la jambe, ne te penche pas en arrière pour monter plus haut et ne cambre pas les lombaires. Réduis la tension de l'élastique s'il te déséquilibre."
+    },
+    clamshell: {
+      title: "Clamshells",
+      sub: "Élastique 20 kg",
+      tips: [
+        "Allongé sur le côté, jambes fléchies (environ 60–90° à la hanche), pieds l'un sur l'autre, élastique juste au-dessus des genoux.",
+        "Empile les épaules et les hanches (bassin perpendiculaire au sol) et gaine les abdos.",
+        "Ouvre le genou du haut en gardant les pieds collés, comme une palourde qui s'ouvre : le mouvement vient de la hanche, le bassin ne roule pas vers l'arrière.",
+        "Monte jusqu'à sentir le côté de la hanche travailler (souvent 30–45° suffisent), marque 1 seconde en haut, puis redescends lentement.",
+        "Si tu sens surtout l'avant de la hanche, ouvre moins grand ou tourne très légèrement le bassin vers l'avant."
+      ],
+      avoid: "Ne roule pas le bassin vers l'arrière et ne décolle pas les pieds l'un de l'autre : si tu dois te pencher en arrière pour ouvrir davantage, réduis l'amplitude. L'élastique de 20 kg est déjà costaud, tu peux le placer plus haut sur les cuisses pour commencer."
+    },
+    rdl: {
+      title: "Romanian deadlift (RDL)",
+      sub: "Kettlebell 8 kg (ou haltère 15 kg)",
+      tips: [
+        "Debout, pieds largeur de hanches, kettlebell devant les cuisses, genoux légèrement fléchis, dos neutre, épaules en arrière.",
+        "Pousse les hanches vers l'arrière (charnière) et laisse le poids glisser le long des jambes, presque collé au corps ; les tibias restent presque verticaux.",
+        "Descends jusqu'à sentir un bon étirement à l'arrière des cuisses (souvent vers le milieu du tibia), sans arrondir le dos.",
+        "Remonte en avançant les hanches et en serrant les fessiers, sans cambrer à la fin ; garde le regard vers le sol un peu devant toi pour une nuque neutre.",
+        "Avec un seul kettlebell de 8 kg, tiens-le à deux mains devant les cuisses ; passe à l'haltère de 15 kg quand c'est trop léger."
+      ],
+      avoid: "Ne transforme pas le mouvement en squat (genoux trop pliés), ne laisse pas le poids s'éloigner des jambes et ne descends pas plus bas que ce que ton dos permet : la profondeur s'arrête quand l'étirement des ischios est là et que le dos reste droit."
+    },
+    hipabd: {
+      title: "Hip abduction bench dynamic",
+      sub: "Banc (+ élastique 20 kg en option)",
+      tips: [
+        "Allonge-toi sur le côté sur le banc, corps aligné (tête–bassin–pied), hanches empilées, bras sous la tête pour le confort.",
+        "Gaine les abdos et décolle la jambe du dessus, tendue (ou très légèrement fléchie), dans l'axe du corps ou très légèrement en arrière.",
+        "Monte jusqu'à environ 30–45° sans faire rouler le bassin vers l'arrière ; marque 1 seconde en haut si tu peux.",
+        "Redescends lentement (2 à 3 secondes) sans poser complètement la jambe, puis enchaîne.",
+        "Pense à pousser le talon vers le haut, orteils légèrement tournés vers le bas : tu dois sentir l'extérieur de la hanche, pas l'avant."
+      ],
+      avoid: "Ne balance pas la jambe avec élan, ne monte pas trop haut en inclinant le bassin et ne laisse pas la jambe partir vers l'avant. Si l'avant de la hanche brûle, ramène un peu la jambe en arrière et réduis l'amplitude. Pour corser : élastique autour des chevilles."
+    },
+    copenhagen: {
+      title: "Hip abduction bench static (Copenhagen plank)",
+      sub: "Banc · 20–30 s par côté",
+      tips: [
+        "En appui sur l'avant-bras (coude sous l'épaule), place la jambe du dessus sur le banc : version facile avec le genou posé sur le banc, version complète avec la cheville ou le pied.",
+        "Décolle le bassin et aligne le corps de la tête aux épaules et au bassin ; la jambe du dessous reste décollée du sol.",
+        "Presse activement la jambe du dessus dans le banc (c'est l'intérieur de la cuisse, les adducteurs, qui travaille) et garde les épaules et les hanches empilées.",
+        "Respire par petits souffles réguliers pendant les 20 à 30 secondes, sans bloquer, puis change de côté.",
+        "Si le bassin s'affaisse avec la version cheville, commence par la version genou sur le banc et allonge le levier progressivement."
+      ],
+      avoid: "Ne laisse pas les hanches s'affaisser ou rouler vers l'avant, ne touche pas le sol avec le pied du dessous et ne tiens pas la position en apnée : mieux vaut raccourcir la série que perdre l'alignement."
+    },
+    hamiso: {
+      title: "Hamstring iso hold band",
+      sub: "Élastique 20 kg · 30 s par jambe",
+      tips: [
+        "Allonge-toi sur le ventre, élastique fixé devant toi à un point bas et passé autour d'une cheville.",
+        "Gaine les abdos et garde le bassin et les cuisses collés au sol pendant toute la tenue.",
+        "Tire l'élastique en fléchissant le genou (talon vers la fesse) jusqu'à mi-course, puis tiens la position 30 secondes sans bouger.",
+        "La cuisse reste posée au sol : le mouvement se passe au genou, pas dans le bas du dos.",
+        "Respire régulièrement, puis change de jambe. Si c'est trop dur, rapproche-toi du point d'ancrage pour réduire la tension."
+      ],
+      avoid: "Ne cambre pas le bas du dos, ne décolle pas la cuisse pour tirer plus fort et ne bloque pas ta respiration : si le bassin décolle, réduis la tension ou la flexion du genou."
+    },
+    combo: {
+      title: "Squat + lunge combo",
+      sub: "Optionnel · Kettlebell 4–8 kg ou poids du corps",
+      tips: [
+        "Enchaîne sans pause : un squat complet, puis une fente (avant ou arrière) sur une jambe, puis reviens au squat pour l'autre jambe.",
+        "Garde le poids près de la poitrine (style goblet) ou le long du corps, buste droit, abdos gainés.",
+        "Squat : pousse les hanches en arrière, genoux dans l'axe des orteils, talons au sol, remonte en poussant dans tout le pied.",
+        "Fente : grand pas, genou avant dans l'axe du pied, descente contrôlée, pousse sur le talon avant pour revenir.",
+        "Priorité au contrôle et à l'alignement du genou plutôt qu'à la vitesse : réduis la charge ou l'amplitude si le genou s'effondre."
+      ],
+      avoid: "Ne saute pas entre les positions (sauf si tu maîtrises), ne laisse pas le genou avant s'effondrer vers l'intérieur et ne pose pas le genou arrière brutalement au sol."
+    }
+  };
+
+  var infoModal = document.getElementById('info-modal');
+  var infoTitle = document.getElementById('info-title');
+  var infoSub = document.getElementById('info-sub');
+  var infoTips = document.getElementById('info-tips');
+  var infoAvoid = document.getElementById('info-avoid');
+  var infoBody = document.getElementById('info-body');
+  var infoLastFocused = null;
+
+  function openInfo(key) {
+    var data = INFO[key];
+    if (!data) return;
+    infoTitle.textContent = data.title;
+    infoSub.textContent = data.sub;
+    infoTips.innerHTML = '';
+    data.tips.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      infoTips.appendChild(li);
+    });
+    infoAvoid.textContent = data.avoid;
+    infoLastFocused = document.activeElement;
+    infoModal.hidden = false;
+    document.body.classList.add('modal-open');
+    infoBody.scrollTop = 0;
+    document.getElementById('info-close').focus();
+  }
+
+  function hideInfo() {
+    infoModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (infoLastFocused && typeof infoLastFocused.focus === 'function') infoLastFocused.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.info-btn'), function (btn) {
+    btn.addEventListener('click', function () { openInfo(btn.getAttribute('data-info')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close-info]'), function (el) {
+    el.addEventListener('click', hideInfo);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!infoModal.hidden) hideInfo();
+    else if (!modal.hidden) hideReport();
+  });
 })();
 </script>
 </body>
