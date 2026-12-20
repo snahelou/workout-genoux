@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Renforcement des genoux — Séances A &amp; B</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --soft: #475569;
+    --line: #e2e8f0;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --a: #2563eb;
+    --a-ink: #1d4ed8;
+    --a-soft: #eff6ff;
+    --b: #ea580c;
+    --b-ink: #c2410c;
+    --b-soft: #fff7ed;
+    --radius: 22px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 28px -14px rgba(15, 23, 42, .22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+    background:
+      radial-gradient(1200px 500px at 88% -8%, rgba(37, 99, 235, .08), transparent 60%),
+      radial-gradient(1000px 520px at 0% 22%, rgba(234, 88, 12, .07), transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    color: #f8fafc;
+    background: linear-gradient(135deg, #0b1220 0%, #12233f 55%, #0d2b36 100%);
+    padding: 44px 0 76px;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::before {
+    width: 440px; height: 440px; right: -130px; top: -170px;
+    background: radial-gradient(circle at 35% 35%, rgba(45, 212, 191, .32), transparent 65%);
+  }
+  .hero::after {
+    width: 380px; height: 380px; left: -120px; bottom: -200px;
+    background: radial-gradient(circle at 50% 50%, rgba(251, 146, 60, .28), transparent 65%);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #5eead4;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2.05rem, 4.6vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -.025em;
+    font-weight: 800;
+  }
+  .lede {
+    margin: 14px 0 22px;
+    max-width: 62ch;
+    color: #cbd5e1;
+    font-size: 1rem;
+  }
+  .gear { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
+  .gear li {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .82rem; font-weight: 600; color: #e2e8f0;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .15);
+    padding: 7px 13px;
+    border-radius: 999px;
+  }
+  .gear li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5eead4; flex: none; }
+
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .8rem; font-weight: 600; color: #e2e8f0;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+    padding: 8px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .btn {
+    appearance: none;
+    display: inline-flex; align-items: center; gap: 7px;
+    font: inherit; font-size: .8rem; font-weight: 700;
+    color: #f8fafc;
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .24);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .42); transform: translateY(-1px); }
+  .btn svg { width: 14px; height: 14px; }
+
+  /* ---------- OVERVIEW ---------- */
+  .overview {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: -38px;
+    margin-bottom: 28px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px 17px;
+    box-shadow: var(--shadow);
+  }
+  .stat .label {
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--muted); font-weight: 700;
+  }
+  .stat .value {
+    margin-top: 4px;
+    font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15;
+  }
+  .stat .value .a { color: var(--a-ink); }
+  .stat .value .b { color: var(--b-ink); }
+  .stat .sub { margin-top: 3px; font-size: .78rem; color: var(--muted); }
+
+  /* ---------- SESSION ---------- */
+  .session {
+    --c: var(--a);
+    --c-ink: var(--a-ink);
+    --c-soft: var(--a-soft);
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 22px 20px;
+    margin-bottom: 26px;
+  }
+  .session::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--c), transparent 85%);
+  }
+  .session-b { --c: var(--b); --c-ink: var(--b-ink); --c-soft: var(--b-soft); }
+
+  .session-head { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+  .session-letter {
+    width: 54px; height: 54px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 16px;
+    font-size: 1.55rem; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, var(--c), var(--c-ink));
+    box-shadow: 0 10px 18px -10px var(--c);
+  }
+  .session-title h2 { margin: 0; font-size: 1.32rem; letter-spacing: -.015em; line-height: 1.2; }
+  .session-title p { margin: 3px 0 0; color: var(--muted); font-size: .88rem; }
+
+  .progress-box { margin-left: auto; min-width: 170px; text-align: right; }
+  .progress-label { font-size: .76rem; font-weight: 700; color: var(--c-ink); }
+  .progress {
+    height: 7px; margin-top: 6px;
+    background: var(--c-soft);
+    border-radius: 999px; overflow: hidden;
+  }
+  .progress > span {
+    display: block; height: 100%; width: 0%;
+    background: var(--c); border-radius: inherit;
+    transition: width .25s ease;
+  }
+
+  .session-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .chip {
+    font-size: .77rem; font-weight: 600; color: var(--soft);
+    background: #f8fafc; border: 1px solid var(--line);
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .chip b { color: var(--c-ink); }
+
+  /* ---------- EXERCISES ---------- */
+  .exercises { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+  .ex {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 24px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+    break-inside: avoid;
+  }
+  .ex:hover {
+    border-color: color-mix(in srgb, var(--c) 38%, var(--line));
+    box-shadow: 0 8px 20px -14px rgba(15, 23, 42, .3);
+  }
+  .ex.warmup { background: #f8fafc; border-style: dashed; }
+  .ex.optional { background: #fffdf8; border-style: dashed; }
+
+  .ex-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .num {
+    width: 28px; height: 28px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    font-size: .76rem; font-weight: 800;
+    color: var(--c-ink); background: var(--c-soft);
+  }
+  .ex.warmup .num { background: #e2e8f0; color: var(--soft); }
+  .ex.optional .num { background: #fef3c7; color: #92400e; }
+
+  .ex h3 { margin: 0; font-size: 1.02rem; font-weight: 700; letter-spacing: -.005em; line-height: 1.3; }
+  .ex h3 .en { margin-left: 4px; font-size: .84rem; font-weight: 500; color: var(--muted); }
+
+  .cue { margin: 6px 0 9px; max-width: 64ch; font-size: .87rem; line-height: 1.45; color: var(--soft); }
+
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: .72rem; font-weight: 600; color: var(--soft);
+    background: #f1f5f9;
+    padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag.opt { background: #fef3c7; color: #92400e; }
+  .video {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .74rem; font-weight: 700; text-decoration: none;
+    color: var(--c-ink); background: var(--c-soft);
+    border: 1px solid transparent;
+    padding: 4px 11px; border-radius: 999px;
+    transition: border-color .15s ease, transform .15s ease;
+    white-space: nowrap;
+  }
+  .video:hover { border-color: var(--c); transform: translateY(-1px); }
+  .video svg { width: 11px; height: 11px; fill: currentColor; }
+
+  .ex-side {
+    display: flex; flex-direction: column; align-items: flex-end;
+    gap: 5px; text-align: right;
+  }
+  .dose {
+    font-size: 1.12rem; font-weight: 800; letter-spacing: -.01em;
+    line-height: 1.2; color: var(--c-ink); white-space: nowrap;
+  }
+  .dose small { font-size: .76rem; font-weight: 600; color: var(--muted); }
+  .ex.warmup .dose { color: var(--soft); }
+  .reps { font-size: .75rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  .sets { display: flex; gap: 6px; margin-top: 3px; }
+  .set { position: relative; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .set input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .set span {
+    display: grid; place-items: center;
+    width: 36px; height: 28px;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: .71rem; font-weight: 700; color: var(--muted);
+    transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .12s ease;
+  }
+  .set:hover span { border-color: var(--c); color: var(--c-ink); }
+  .set input:checked + span {
+    background: var(--c); border-color: var(--c); color: #fff;
+    box-shadow: 0 5px 10px -5px var(--c);
+    transform: translateY(-1px);
+  }
+  .set input:focus-visible + span { outline: 2px solid var(--c); outline-offset: 2px; }
+
+  /* ---------- TOTALS ---------- */
+  .session-total {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
+    margin-top: 16px;
+    padding: 13px 16px;
+    background: var(--c-soft);
+    border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+    border-radius: 14px;
+    break-inside: avoid;
+  }
+  .tot { display: flex; flex-direction: column; }
+  .tot .k {
+    font-size: .66rem; font-weight: 700; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--c-ink); opacity: .8;
+  }
+  .tot .v { font-size: .92rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+
+  /* ---------- NOTES ---------- */
+  .notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 28px; }
+  .note {
+    background: rgba(255, 255, 255, .8);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .note h3 {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 7px; font-size: .94rem;
+  }
+  .note h3 svg { width: 16px; height: 16px; color: #0d9488; flex: none; }
+  .note p { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--soft); }
+  .note p + p { margin-top: 6px; }
+  .note strong { color: var(--ink); }
+
+  footer.page-foot {
+    padding: 0 0 34px;
+    text-align: center;
+    font-size: .78rem;
+    color: var(--muted);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .overview { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 660px) {
+    .hero { padding: 32px 0 72px; }
+    .session { padding: 20px 15px 16px; }
+    .ex { grid-template-columns: 1fr; padding: 13px 13px; }
+    .ex-side {
+      flex-direction: row; flex-wrap: wrap; align-items: center;
+      justify-content: flex-start; text-align: left; gap: 6px 12px;
+    }
+    .sets { margin-left: auto; }
+    .progress-box { margin-left: 0; width: 100%; text-align: left; }
+    .notes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .overview { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- PRINT ---------- */
+  @page { margin: 11mm; }
+  @media print {
+    body { background: #fff; }
+    .wrap { width: 100%; }
+    .hero { padding: 22px 0 42px; }
+    .actions { display: none !important; }
+    .overview { margin-top: -30px; margin-bottom: 16px; }
+    .session { box-shadow: none; margin-bottom: 16px; }
+    .stat, .note { box-shadow: none; }
+    .session-total { break-inside: avoid; }
+    .session + .session { break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Programme maison · 2 séances</p>
+        <h1>Renforcement des genoux</h1>
+      </div>
+      <div class="actions">
+        <span class="pill" id="global-progress">32 séries à cocher</span>
+        <button class="btn" id="print-page" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimer / PDF
+        </button>
+        <button class="btn" id="reset-all" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Réinitialiser
+        </button>
+      </div>
+    </div>
+    <p class="lede">Deux séances complémentaires à alterner dans la semaine, à construire avec le matériel maison : banc, kettlebells 4 &amp; 8 kg, élastique 20 kg et haltère 15 kg.</p>
+    <ul class="gear" aria-label="Matériel disponible">
+      <li>Banc</li>
+      <li>Kettlebell 4 kg</li>
+      <li>Kettlebell 8 kg</li>
+      <li>Élastique 20 kg</li>
+      <li>Haltère 15 kg</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="overview" aria-label="Vue d'ensemble">
+    <div class="stat">
+      <div class="label">Organisation</div>
+      <div class="value"><span class="a">A</span> / <span class="b">B</span> à alterner</div>
+      <div class="sub">2 à 3 séances par semaine</div>
+    </div>
+    <div class="stat">
+      <div class="label">Exercices</div>
+      <div class="value">13 + 1 option</div>
+      <div class="sub">hors échauffement</div>
+    </div>
+    <div class="stat">
+      <div class="label">Répétitions</div>
+      <div class="value">468 au total</div>
+      <div class="sub">500 avec l'exercice optionnel</div>
+    </div>
+    <div class="stat">
+      <div class="label">Isométries</div>
+      <div class="value">≈ 5 min</div>
+      <div class="sub">4 min 50 à 5 min 50 sur les 2 séances</div>
+    </div>
+  </section>
+
+  <!-- ================= SÉANCE A ================= -->
+  <section class="session session-a" aria-labelledby="titre-a">
+    <header class="session-head">
+      <div class="session-letter" aria-hidden="true">A</div>
+      <div class="session-title">
+        <h2 id="titre-a">Séance A — Force &amp; quadriceps</h2>
+        <p>Accent sur l'extension du genou, la stabilité et le bas du corps.</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label" data-progress-label>0 / 16 séries cochées</div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+      </div>
+    </header>
+
+    <div class="session-meta">
+      <span class="chip"><b>7 exercices</b> + échauffement</span>
+      <span class="chip"><b>16 séries</b></span>
+      <span class="chip"><b>258 répétitions</b></span>
+      <span class="chip"><b>≈ 35–40 min</b></span>
+    </div>
+
+    <ol class="exercises">
+
+      <li class="ex warmup">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
+          <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
+          <div class="tags"><span class="tag">Élastique 20 kg</span><span class="tag">Échauffement</span></div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 15 <small>pas</small></div>
+          <div class="reps" title="2 séries de 15 pas">≈ 30 pas</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-warm-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-warm-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">1</span><h3>TKE bands <span class="en">Terminal Knee Extension</span></h3></div>
+          <p class="cue">Élastique fixé devant soi, partir genou fléchi puis tendre complètement le genou contre la bande ; verrouiller 1 seconde en fin de mouvement.</p>
+          <div class="tags">
+            <span class="tag">Élastique 20 kg</span>
+            <a class="video" href="https://www.youtube.com/watch?v=eXhCaxOZDg8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 15 <small>/ jambe</small></div>
+          <div class="reps" title="30 par jambe × 2">≈ 60 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-tke-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-tke-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">2</span><h3>Spanish squat</h3></div>
+          <p class="cue">Élastique au-dessus des genoux, reculer les hanches en gardant les tibias verticaux ; descendre sous contrôle et pousser les genoux vers l'extérieur.</p>
+          <div class="tags">
+            <span class="tag">Élastique 20 kg</span>
+            <a class="video" href="https://www.youtube.com/shorts/dQrj-U99DNw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 12</div>
+          <div class="reps" title="2 séries de 12">≈ 24 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-spanish-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-spanish-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">3</span><h3>Goblet squat</h3></div>
+          <p class="cue">Haltère tenu contre la poitrine, descente profonde et contrôlée, talons au sol. Tu avais noté 3 × 10 : garde 2 séries ici, passe à 3 si c'est facile.</p>
+          <div class="tags"><span class="tag">Haltère 15 kg</span></div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 10 <small>@ 15 kg</small></div>
+          <div class="reps" title="2 séries de 10">≈ 20 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-goblet-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-goblet-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">4</span><h3>Bulgarian split squat</h3></div>
+          <p class="cue">Pied arrière posé sur le banc, genou avant dans l'axe du pied : descente lente sur 2–3 secondes puis remontée contrôlée.</p>
+          <div class="tags">
+            <span class="tag">Banc</span>
+            <span class="tag">Kettlebell 8 kg ou haltère 15 kg</span>
+            <a class="video" href="https://www.youtube.com/shorts/iO0unBa3vW0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 10 <small>/ jambe</small></div>
+          <div class="reps" title="20 par jambe × 2">≈ 40 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-bulgarian-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-bulgarian-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">5</span><h3>Hip thrust <span class="en">sur banc</span></h3></div>
+          <p class="cue">Haut du dos posé sur le banc, haltère sur les hanches : pousser jusqu'à l'alignement épaules–bassin–genoux, pause 1 seconde en haut.</p>
+          <div class="tags">
+            <span class="tag">Banc</span>
+            <span class="tag">Haltère 15 kg</span>
+            <a class="video" href="https://www.youtube.com/shorts/K9gJqs0ZyxY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 12 <small>@ 15 kg</small></div>
+          <div class="reps" title="2 séries de 12">≈ 24 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-hipthrust-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-hipthrust-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">6</span><h3>Wall sit + calf raises</h3></div>
+          <p class="cue">Chaise contre le mur, cuisses parallèles au sol, dos plaqué : tenir 30–40 secondes, puis enchaîner aussitôt 15 secondes de montées sur la pointe des pieds.</p>
+          <div class="tags"><span class="tag">Poids du corps</span><span class="tag">Élastique 20 kg en option</span></div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 30–40 s <small>+ 15 s</small></div>
+          <div class="reps" title="Chaise murale 60–80 s + calf raises 30 s">90–110 s au total</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-wallsit-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-wallsit-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">7</span><h3>Tibialis raise with kettlebell</h3></div>
+          <p class="cue">Dos au mur ou assis, kettlebell calé sur l'avant du pied, talon au sol : ramener la pointe de pied vers le tibia lentement.</p>
+          <div class="tags">
+            <span class="tag">Kettlebell 4 kg (ou 8 kg)</span>
+            <a class="video" href="https://www.youtube.com/shorts/_MN8NJSKSCo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 15 <small>/ jambe</small></div>
+          <div class="reps" title="30 par jambe × 2">≈ 60 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="a-tibialis-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="a-tibialis-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+
+    <div class="session-total">
+      <div class="tot"><span class="k">Répétitions</span><span class="v">258 au total</span></div>
+      <div class="tot"><span class="k">Séries</span><span class="v">16 (échauffement inclus)</span></div>
+      <div class="tot"><span class="k">Isométries</span><span class="v">1 min 30 – 1 min 50</span></div>
+      <div class="tot"><span class="k">Durée estimée</span><span class="v">≈ 35–40 min</span></div>
+    </div>
+  </section>
+
+  <!-- ================= SÉANCE B ================= -->
+  <section class="session session-b" aria-labelledby="titre-b">
+    <header class="session-head">
+      <div class="session-letter" aria-hidden="true">B</div>
+      <div class="session-title">
+        <h2 id="titre-b">Séance B — Chaîne postérieure &amp; hanches</h2>
+        <p>Accent sur les ischios, les fessiers et la stabilité latérale du bassin.</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label" data-progress-label>0 / 16 séries cochées</div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+      </div>
+    </header>
+
+    <div class="session-meta">
+      <span class="chip"><b>6 exercices</b> + échauffement + 1 option</span>
+      <span class="chip"><b>14 séries</b> (+2 avec l'option)</span>
+      <span class="chip"><b>210 répétitions</b> (+32 avec l'option)</span>
+      <span class="chip"><b>≈ 30–35 min</b></span>
+    </div>
+
+    <ol class="exercises">
+
+      <li class="ex warmup">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
+          <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
+          <div class="tags"><span class="tag">Élastique 20 kg</span><span class="tag">Échauffement</span></div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 15 <small>pas</small></div>
+          <div class="reps" title="2 séries de 15 pas">≈ 30 pas</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-warm-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-warm-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">1</span><h3>Hip flexor kick</h3></div>
+          <p class="cue">Debout, élastique fixé derrière soi : monter la jambe vers l'avant en gardant le buste gainé, puis redescendre lentement.</p>
+          <div class="tags">
+            <span class="tag">Élastique 20 kg</span>
+            <a class="video" href="https://www.youtube.com/watch?v=55mLTt7ARCM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 12 <small>/ jambe</small></div>
+          <div class="reps" title="24 par jambe × 2">≈ 48 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-hipflexor-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-hipflexor-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">2</span><h3>Clamshells</h3></div>
+          <p class="cue">Allongé sur le côté, genoux fléchis et élastique au-dessus des genoux : ouvrir le genou du haut sans faire rouler le bassin.</p>
+          <div class="tags">
+            <span class="tag">Élastique 20 kg</span>
+            <a class="video" href="https://www.youtube.com/watch?v=3Sil-gZHwO4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 15 <small>/ côté</small></div>
+          <div class="reps" title="30 par côté × 2">≈ 60 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-clamshell-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-clamshell-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">3</span><h3>Romanian deadlift <span class="en">RDL</span></h3></div>
+          <p class="cue">Jambes presque tendues, charnière de hanches avec le dos neutre : descendre le kettlebell le long des jambes, puis remonter en serrant les fessiers.</p>
+          <div class="tags"><span class="tag">Kettlebell 8 kg (ou haltère 15 kg)</span></div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 12 <small>@ 8 kg</small></div>
+          <div class="reps" title="2 séries de 12">≈ 24 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-rdl-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-rdl-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">4</span><h3>Hip abduction bench dynamic</h3></div>
+          <p class="cue">En appui latéral sur le banc, monter la jambe supérieure de façon contrôlée sans basculer le bassin, puis redescendre sans la poser.</p>
+          <div class="tags">
+            <span class="tag">Banc</span>
+            <span class="tag">Élastique 20 kg en option</span>
+            <a class="video" href="https://www.youtube.com/shorts/L9yXuHgmTJU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 12 <small>/ côté</small></div>
+          <div class="reps" title="24 par côté × 2">≈ 48 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-hipabd-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-hipabd-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">5</span><h3>Hip abduction bench static <span class="en">(Copenhagen plank)</span></h3></div>
+          <p class="cue">Jambe supérieure posée sur le banc, bassin aligné et gainé : tenir la position sans laisser la hanche s'affaisser.</p>
+          <div class="tags">
+            <span class="tag">Banc</span>
+            <a class="video" href="https://www.youtube.com/watch?v=aS_x_Lf-W8E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 20–30 s <small>/ côté</small></div>
+          <div class="reps" title="2 séries × 2 côtés × 20–30 s">80–120 s au total</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-copenhagen-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-copenhagen-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">6</span><h3>Hamstring iso hold band</h3></div>
+          <p class="cue">Allongé sur le ventre, élastique tendu devant soi : tirer l'élastique en fléchissant le genou contre la résistance et tenir la contraction à mi-course pendant 30 secondes, puis changer de jambe.</p>
+          <div class="tags">
+            <span class="tag">Élastique 20 kg</span>
+            <a class="video" href="https://www.youtube.com/watch?v=1afeyT4eygo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Variante 1</a>
+            <a class="video" href="https://www.youtube.com/watch?v=hBY9ffW73BM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Variante 2</a>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 30 s <small>/ jambe</small></div>
+          <div class="reps" title="2 séries × 2 jambes × 30 s">120 s au total</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-hamiso-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-hamiso-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex optional">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">7</span><h3>Squat + lunge combo</h3></div>
+          <p class="cue">Enchaîner un squat puis une fente par jambe de façon fluide, sans temps de pause entre les deux mouvements.</p>
+          <div class="tags"><span class="tag opt">Optionnel</span><span class="tag">Kettlebell 4–8 kg ou poids du corps</span></div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 8 <small>/ jambe</small></div>
+          <div class="reps" title="16 par jambe × 2">≈ 32 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="b-combo-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="b-combo-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+
+    <div class="session-total">
+      <div class="tot"><span class="k">Répétitions</span><span class="v">210 au total (+32 avec l'option)</span></div>
+      <div class="tot"><span class="k">Séries</span><span class="v">14 (+2 avec l'option)</span></div>
+      <div class="tot"><span class="k">Isométries</span><span class="v">3 min 20 – 4 min</span></div>
+      <div class="tot"><span class="k">Durée estimée</span><span class="v">≈ 30–35 min</span></div>
+    </div>
+  </section>
+
+  <!-- ================= NOTES ================= -->
+  <section class="notes" aria-label="Conseils et conventions">
+    <div class="note">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Comment alterner
+      </h3>
+      <p>Alterne <strong>A et B</strong>, 2 à 3 fois par semaine, avec au moins 48 h entre deux séances : par exemple lundi A · mercredi B · vendredi A, puis la semaine suivante B · A · B.</p>
+      <p>Les pas latéraux servent d'échauffement au début de chaque séance.</p>
+    </div>
+    <div class="note">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+        Progression
+      </h3>
+      <p>Quand toutes les séries passent proprement : ajoute une 3<sup>e</sup> série (comme prévu au départ sur le goblet squat et le RDL), ralentis la descente à 3 s, ou monte la charge.</p>
+      <p>Repos conseillé : <strong>45–60 s</strong> entre les séries, <strong>60–90 s</strong> sur le goblet squat, le Bulgarian split squat et le RDL.</p>
+    </div>
+    <div class="note">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Comment sont comptées les répétitions
+      </h3>
+      <p><strong>« / jambe » et « / côté »</strong> = les deux côtés sont comptés (×2). Les tenues isométriques sont comptées en secondes, pas en répétitions.</p>
+      <p>L'échauffement est inclus dans les totaux ; l'exercice optionnel est compté à part. Survole une valeur pour voir le détail du calcul.</p>
+    </div>
+    <div class="note">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Sécurité
+      </h3>
+      <p>Douleur vive, gonflement ou sensation d'instabilité : arrête l'exercice et consulte un professionnel de santé. Ce programme est une trame d'entraînement, pas un avis médical.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-foot">
+  Séances A &amp; B · Renforcement des genoux · Les cases cochées restent enregistrées dans ce navigateur.
+</footer>
+
+<script>
+(function () {
+  var KEY = 'genoux-programme-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-key]'));
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function refresh() {
+    document.querySelectorAll('.session').forEach(function (session) {
+      var all = session.querySelectorAll('input[data-key]');
+      var done = session.querySelectorAll('input[data-key]:checked').length;
+      var label = session.querySelector('[data-progress-label]');
+      var bar = session.querySelector('.progress > span');
+      if (label) label.textContent = done + ' / ' + all.length + ' séries cochées';
+      if (bar) bar.style.width = (all.length ? (done / all.length) * 100 : 0) + '%';
+    });
+
+    var totalDone = boxes.filter(function (b) { return b.checked; }).length;
+    var global = document.getElementById('global-progress');
+    if (global) {
+      global.textContent = totalDone
+        ? totalDone + ' / ' + boxes.length + ' séries faites'
+        : boxes.length + ' séries à cocher';
+    }
+  }
+
+  boxes.forEach(function (box) {
+    box.checked = !!state[box.dataset.key];
+    box.addEventListener('change', function () {
+      state[box.dataset.key] = box.checked;
+      save();
+      refresh();
+    });
+  });
+
+  var reset = document.getElementById('reset-all');
+  if (reset) {
+    reset.addEventListener('click', function () {
+      if (!window.confirm('Décocher toutes les séries ?')) return;
+      boxes.forEach(function (b) { b.checked = false; state[b.dataset.key] = false; });
+      save();
+      refresh();
+    });
+  }
+
+  var printBtn = document.getElementById('print-page');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
