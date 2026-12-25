@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Renforcement des genoux — Séances A &amp; B</title>
+<title>Renforcement des genoux — Séances A, B &amp; C</title>
 <style>
   :root {
     --ink: #0f172a;
@@ -19,6 +19,9 @@
     --b: #ea580c;
     --b-ink: #c2410c;
     --b-soft: #fff7ed;
+    --c3: #7c3aed;
+    --c3-ink: #6d28d9;
+    --c3-soft: #f5f3ff;
     --radius: 22px;
     --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 28px -14px rgba(15, 23, 42, .22);
   }
@@ -158,6 +161,16 @@
   }
   .stat .value .a { color: var(--a-ink); }
   .stat .value .b { color: var(--b-ink); }
+  .stat .value .c { color: var(--c3-ink); }
+  .stat .value a {
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color .15s ease;
+    cursor: pointer;
+  }
+  .stat .value a:hover { border-bottom-color: currentColor; }
+  .stat .value a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+  .ex[id] { scroll-margin-top: 18px; }
   .stat .sub { margin-top: 3px; font-size: .78rem; color: var(--muted); }
 
   /* ---------- SESSION ---------- */
@@ -180,6 +193,7 @@
     background: linear-gradient(90deg, var(--c), transparent 85%);
   }
   .session-b { --c: var(--b); --c-ink: var(--b-ink); --c-soft: var(--b-soft); }
+  .session-c { --c: var(--c3); --c-ink: var(--c3-ink); --c-soft: var(--c3-soft); }
 
   .session-head { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
   .session-letter {
@@ -499,18 +513,19 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Programme maison · 2 séances</p>
+    <p class="eyebrow">Programme maison · 3 séances</p>
     <h1>Renforcement des genoux</h1>
-    <p class="lede">Deux séances complémentaires à alterner dans la semaine, à construire avec le matériel maison : banc, kettlebells 4 &amp; 8 kg, élastique 20 kg et haltère 15 kg.</p>
+    <p class="lede">Trois séances complémentaires à alterner dans la semaine : A et B pour les genoux et le bas du corps, C pour les bras, le haut du corps et les abdos. À construire avec le matériel maison : banc, kettlebells 4 &amp; 8 kg, élastique 20 kg, haltère 15 kg et tapis de sol.</p>
     <ul class="gear" aria-label="Matériel disponible">
       <li>Banc</li>
       <li>Kettlebell 4 kg</li>
       <li>Kettlebell 8 kg</li>
       <li>Élastique 20 kg</li>
       <li>Haltère 15 kg</li>
+      <li>Tapis de sol</li>
     </ul>
     <div class="hero-toolbar">
-      <span class="pill" id="global-progress">40 séries à cocher</span>
+      <span class="pill" id="global-progress">60 séries à cocher</span>
       <div class="actions">
         <button class="btn" id="open-report" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
@@ -534,23 +549,23 @@
   <section class="overview" aria-label="Vue d'ensemble">
     <div class="stat">
       <div class="label">Organisation</div>
-      <div class="value"><span class="a">A</span> / <span class="b">B</span> à alterner</div>
-      <div class="sub">2 à 3 séances par semaine</div>
+      <div class="value"><a class="a" href="#exo-a-1" title="Aller au début de la séance A">A</a> / <a class="b" href="#exo-b-1" title="Aller au début de la séance B">B</a> / <a class="c" href="#exo-c-1" title="Aller au début de la séance C">C</a></div>
+      <div class="sub">à alterner · A/B 2–3 ×/sem · C 1–2 ×/sem</div>
     </div>
     <div class="stat">
       <div class="label">Exercices</div>
-      <div class="value">17 + 1 option</div>
+      <div class="value">26 + 1 option</div>
       <div class="sub">hors échauffement</div>
     </div>
     <div class="stat">
       <div class="label">Répétitions</div>
-      <div class="value">612 au total</div>
-      <div class="sub">644 avec l'exercice optionnel</div>
+      <div class="value">906 au total</div>
+      <div class="sub">938 avec l'exercice optionnel</div>
     </div>
     <div class="stat">
       <div class="label">Isométries</div>
-      <div class="value">≈ 5 min</div>
-      <div class="sub">4 min 50 à 5 min 50 sur les 2 séances</div>
+      <div class="value">≈ 6–7 min</div>
+      <div class="sub">5 min 50 à 7 min 20 sur les 3 séances</div>
     </div>
   </section>
 
@@ -577,7 +592,7 @@
 
     <ol class="exercises">
 
-      <li class="ex warmup" data-name="Pas latéraux avec élastique" data-load="Élastique 20 kg" data-per-set="15" data-unit="pas">
+      <li class="ex warmup" id="exo-a-1" data-name="Pas latéraux avec élastique" data-load="Élastique 20 kg" data-per-set="15" data-unit="pas">
         <div class="ex-main">
           <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
           <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
@@ -787,7 +802,7 @@
 
     <ol class="exercises">
 
-      <li class="ex warmup" data-name="Pas latéraux avec élastique" data-load="Élastique 20 kg" data-per-set="15" data-unit="pas">
+      <li class="ex warmup" id="exo-b-1" data-name="Pas latéraux avec élastique" data-load="Élastique 20 kg" data-per-set="15" data-unit="pas">
         <div class="ex-main">
           <div class="ex-top"><span class="num">É</span><h3>Pas latéraux avec élastique <span class="en">Warm-up</span></h3></div>
           <p class="cue">Élastique autour des genoux (ou des chevilles), en demi-squat : avancer par pas latéraux contrôlés en gardant la tension, genoux poussés vers l'extérieur.</p>
@@ -974,6 +989,239 @@
     </div>
   </section>
 
+  <!-- ================= SÉANCE C ================= -->
+  <section class="session session-c" aria-labelledby="titre-c">
+    <header class="session-head">
+      <div class="session-letter" aria-hidden="true">C</div>
+      <div class="session-title">
+        <h2 id="titre-c">Séance C — Bras, haut du corps &amp; abdos</h2>
+        <p>Bras, épaules, dos, pectoraux et sangle abdominale, sans impact sur les genoux.</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label" data-progress-label>0 / 20 séries cochées</div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+      </div>
+    </header>
+
+    <div class="session-meta">
+      <span class="chip"><b>9 exercices</b> + échauffement</span>
+      <span class="chip"><b>20 séries</b></span>
+      <span class="chip"><b>294 répétitions</b></span>
+      <span class="chip"><b>≈ 36–40 min</b></span>
+    </div>
+
+    <ol class="exercises">
+
+      <li class="ex warmup" id="exo-c-1" data-name="Écartements d'élastique (band pull-apart)" data-load="Élastique 20 kg" data-per-set="15">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">É</span><h3>Écartements d'élastique <span class="en">Band pull-apart</span></h3></div>
+          <p class="cue">Élastique tendu devant soi à hauteur de poitrine, bras tendus : écarter les bras vers l'extérieur jusqu'à ce que l'élastique touche la poitrine, omoplates serrées, puis revenir lentement.</p>
+          <div class="tags">
+            <span class="tag">Élastique 20 kg</span><span class="tag">Échauffement</span>
+            <a class="video" href="https://www.youtube.com/watch?v=2fmxGGtdbog" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="warmupc" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 15</div>
+          <div class="reps" title="2 séries de 15">≈ 30 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-warm-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-warm-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Pompes" data-load="Poids du corps (sur les genoux, les pieds ou mains sur le banc)" data-per-set="10">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">1</span><h3>Pompes <span class="en">Push-ups</span></h3></div>
+          <p class="cue">Mains un peu plus larges que les épaules, corps gainé et aligné : descendre la poitrine vers le sol en pliant les coudes à environ 45°, puis pousser pour remonter. Choisis la version qui te permet 10 répétitions propres : mains sur le banc, sur les genoux (sur le tapis) ou sur les pieds.</p>
+          <div class="tags">
+            <span class="tag">Poids du corps</span><span class="tag">Tapis de sol</span>
+            <a class="video" href="https://www.youtube.com/watch?v=WDIpL0pjun0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="pompes" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 10</div>
+          <div class="reps" title="2 séries de 10">≈ 20 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-pompes-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-pompes-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Rowing unilatéral haltère" data-load="Banc · Haltère 15 kg" data-per-set="20">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">2</span><h3>Rowing unilatéral <span class="en">Dumbbell row</span></h3></div>
+          <p class="cue">Main et genou opposés en appui sur le banc (coussin sous le genou si besoin), dos plat : tirer l'haltère le long du corps vers la hanche, coude collé au buste, omoplate serrée, puis redescendre lentement.</p>
+          <div class="tags">
+            <span class="tag">Banc</span><span class="tag">Haltère 15 kg</span>
+            <a class="video" href="https://www.youtube.com/watch?v=0I1_M1ZZRnY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="row" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 10 <small>/ bras</small></div>
+          <div class="reps" title="20 par bras × 2">≈ 40 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-row-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-row-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Développé au sol (haltère)" data-load="Tapis de sol · Haltère 15 kg" data-per-set="20">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">3</span><h3>Développé au sol <span class="en">Floor press</span></h3></div>
+          <p class="cue">Allongé sur le dos sur le tapis, genoux fléchis, haltère tenu à une main au-dessus de la poitrine : descendre le coude jusqu'à effleurer le sol (environ 45°), puis pousser vers le plafond sans cambrer le bas du dos ; l'autre bras reste posé au sol.</p>
+          <div class="tags">
+            <span class="tag">Tapis de sol</span><span class="tag">Haltère 15 kg</span>
+            <a class="video" href="https://www.youtube.com/watch?v=yDoBD0EAd90" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="floorpress" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 10 <small>/ bras</small></div>
+          <div class="reps" title="20 par bras × 2">≈ 40 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-floorpress-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-floorpress-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Développé épaules kettlebell (une main)" data-load="Kettlebell 8 kg" data-per-set="20">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">4</span><h3>Développé épaules debout <span class="en">une main · Overhead press</span></h3></div>
+          <p class="cue">Un seul kettlebell suffit : debout, gainé, kettlebell au niveau de l'épaule d'un bras, paume vers soi : pousser le kettlebell au-dessus de la tête en tendant le bras, côtes basses et sans cambrer le bas du dos, puis redescendre lentement jusqu'à l'épaule. Fais les 10 répétitions d'un bras, puis change.</p>
+          <div class="tags">
+            <span class="tag">Kettlebell 8 kg</span><span class="tag">Un bras à la fois</span>
+            <a class="video" href="https://www.youtube.com/watch?v=X77O04oL1ek" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="ohp" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 10 <small>/ bras</small></div>
+          <div class="reps" title="20 par bras × 2">≈ 40 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-ohp-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-ohp-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Curl biceps (une main)" data-load="Kettlebell 8 kg, 4 kg ou haltère 15 kg" data-per-set="24">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">5</span><h3>Curl biceps <span class="en">une main · Biceps curl</span></h3></div>
+          <p class="cue">Un seul poids suffit (kettlebell 8 kg ou 4 kg, ou haltère 15 kg), un bras à la fois : debout ou assis, bras tendu le long du corps, fléchir le coude pour monter le poids vers l'épaule, coude fixe près du buste, sans balancer le buste, puis redescendre lentement (2–3 s). Fais les 12 répétitions d'un bras, puis change (avec l'haltère de 15 kg, fais plutôt 8 répétitions par bras).</p>
+          <div class="tags">
+            <span class="tag">Kettlebell 8 kg</span><span class="tag">Haltère 15 kg ou KB 4 kg en option</span>
+            <a class="video" href="https://www.youtube.com/watch?v=krr01745wl4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="curl" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 12 <small>/ bras</small></div>
+          <div class="reps" title="24 par bras × 2">≈ 48 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-curl-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-curl-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Dips au banc (triceps)" data-load="Banc · Poids du corps" data-per-set="10">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">6</span><h3>Dips au banc <span class="en">Bench dips</span></h3></div>
+          <p class="cue">Mains au bord du banc, doigts vers l'avant, fesses devant le banc, pieds à plat sur le tapis, genoux fléchis : plier les coudes vers l'arrière jusqu'à environ 90°, épaules basses, puis pousser dans les paumes pour tendre les bras.</p>
+          <div class="tags">
+            <span class="tag">Banc</span><span class="tag">Poids du corps</span>
+            <a class="video" href="https://www.youtube.com/watch?v=c3ZGl4pAwZ4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="dips" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 10</div>
+          <div class="reps" title="2 séries de 10">≈ 20 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-dips-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-dips-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Planche sur les avant-bras" data-load="Tapis de sol" data-type="time" data-sec-min="30" data-sec-max="45">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">7</span><h3>Planche <span class="en">Plank</span></h3></div>
+          <p class="cue">Avant-bras au sol, coudes sous les épaules, pieds largeur de hanches : gainer abdos et fessiers pour aligner tête, épaules, bassin et talons, sans laisser le bassin s'affaisser ni monter.</p>
+          <div class="tags">
+            <span class="tag">Tapis de sol</span><span class="tag">Poids du corps</span>
+            <a class="video" href="https://www.youtube.com/watch?v=mwlp75MS6Rg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="planche" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 30–45 <small>s</small></div>
+          <div class="reps" title="2 × 30–45 s = 60–90 s">60–90 s au total</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-planche-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-planche-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Dead bug" data-load="Tapis de sol · Poids du corps" data-per-set="16">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">8</span><h3>Dead bug</h3></div>
+          <p class="cue">Allongé sur le dos sur le tapis, bras tendus vers le plafond, genoux fléchis à 90° au-dessus des hanches : tendre lentement un bras et la jambe opposée vers le sol sans décoller le bas du dos, revenir, puis alterner.</p>
+          <div class="tags">
+            <span class="tag">Tapis de sol</span><span class="tag">Poids du corps</span>
+            <a class="video" href="https://www.youtube.com/watch?v=bxn9FBrt4-A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="deadbug" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 8 <small>/ côté</small></div>
+          <div class="reps" title="16 par côté × 2">≈ 32 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-deadbug-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-deadbug-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+      <li class="ex" data-name="Crunch inversé" data-load="Tapis de sol · Poids du corps" data-per-set="12">
+        <div class="ex-main">
+          <div class="ex-top"><span class="num">9</span><h3>Crunch inversé <span class="en">Reverse crunch</span></h3></div>
+          <p class="cue">Allongé sur le dos, mains sous le bas du dos ou bras le long du corps, genoux fléchis : ramener les genoux vers la poitrine en enroulant légèrement le bassin, puis redescendre lentement sans poser complètement les pieds.</p>
+          <div class="tags">
+            <span class="tag">Tapis de sol</span><span class="tag">Poids du corps</span>
+            <a class="video" href="https://www.youtube.com/watch?v=XY8KzdDcMFg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Vidéo</a>
+            <button class="info-btn" type="button" data-info="crunch" aria-label="Conseils techniques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+          </div>
+        </div>
+        <div class="ex-side">
+          <div class="dose">2 × 12</div>
+          <div class="reps" title="2 séries de 12">≈ 24 répétitions</div>
+          <div class="sets">
+            <label class="set" title="Série 1"><input type="checkbox" data-key="c-crunch-1"><span>S1</span></label>
+            <label class="set" title="Série 2"><input type="checkbox" data-key="c-crunch-2"><span>S2</span></label>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+
+    <div class="session-total">
+      <div class="tot"><span class="k">Répétitions</span><span class="v">294 au total</span></div>
+      <div class="tot"><span class="k">Séries</span><span class="v">20 (échauffement inclus)</span></div>
+      <div class="tot"><span class="k">Isométries</span><span class="v">1 min – 1 min 30</span></div>
+      <div class="tot"><span class="k">Durée estimée</span><span class="v">≈ 36–40 min</span></div>
+    </div>
+  </section>
+
   <!-- ================= NOTES ================= -->
   <section class="notes" aria-label="Conseils et conventions">
     <div class="note">
@@ -981,16 +1229,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
         Comment alterner
       </h3>
-      <p>Alterne <strong>A et B</strong>, 2 à 3 fois par semaine, avec au moins 48 h entre deux séances : par exemple lundi A · mercredi B · vendredi A, puis la semaine suivante B · A · B.</p>
-      <p>Les pas latéraux servent d'échauffement au début de chaque séance.</p>
+      <p>Alterne <strong>A et B</strong> (genoux et bas du corps) 2 à 3 fois par semaine, avec au moins 48 h entre deux séances. Ajoute <strong>C</strong> (bras, haut du corps et abdos) 1 à 2 fois par semaine : comme elle ne sollicite pas les jambes, elle peut se placer juste avant ou juste après une séance A/B.</p>
+      <p>Exemple : lundi A · mardi C · jeudi B · vendredi C, puis la semaine suivante B · C · A · C. Les pas latéraux servent d'échauffement aux séances A et B ; les écartements d'élastique à la séance C.</p>
     </div>
     <div class="note">
       <h3>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
         Progression
       </h3>
-      <p>Quand toutes les séries passent proprement : ajoute une 3<sup>e</sup> série (comme prévu au départ sur le goblet squat et le RDL), ralentis la descente à 3 s, ou monte la charge.</p>
-      <p>Repos conseillé : <strong>45–60 s</strong> entre les séries, <strong>60–90 s</strong> sur le goblet squat, le Bulgarian split squat et le RDL.</p>
+      <p>Quand toutes les séries passent proprement : ajoute une 3<sup>e</sup> série (comme prévu au départ sur le goblet squat et le RDL), ralentis la descente à 3 s, ou monte la charge (séance C : passe du kettlebell 8 kg à l'haltère 15 kg, ou à une variante plus difficile).</p>
+      <p>Repos conseillé : <strong>45–60 s</strong> entre les séries, <strong>60–90 s</strong> sur le goblet squat, le Bulgarian split squat, le RDL et les exercices de la séance C (pompes, rowing, développés).</p>
     </div>
     <div class="note">
       <h3>
@@ -1012,7 +1260,7 @@
 </main>
 
 <footer class="page-foot">
-  Séances A &amp; B · Renforcement des genoux · Les cases cochées restent enregistrées dans ce navigateur.
+  Séances A, B &amp; C · Renforcement des genoux &amp; haut du corps · Les cases cochées restent enregistrées dans ce navigateur.
 </footer>
 
 <!-- ================= MODAL RAPPORT ================= -->
@@ -1507,6 +1755,126 @@
         "Priorité au contrôle et à l'alignement du genou plutôt qu'à la vitesse : réduis la charge ou l'amplitude si le genou s'effondre."
       ],
       avoid: "Ne saute pas entre les positions (sauf si tu maîtrises), ne laisse pas le genou avant s'effondrer vers l'intérieur et ne pose pas le genou arrière brutalement au sol."
+    },
+    warmupc: {
+      title: "Écartements d'élastique (band pull-apart)",
+      sub: "Échauffement · Élastique 20 kg",
+      tips: [
+        "Tiens l'élastique à deux mains devant toi, bras tendus à hauteur de poitrine (ou un peu plus bas), mains légèrement plus larges que les épaules.",
+        "Gaine les abdos, rentre légèrement le menton et abaisse les épaules loin des oreilles.",
+        "Écarte les bras vers l'extérieur en gardant les coudes presque tendus, jusqu'à ce que l'élastique vienne toucher la poitrine, omoplates serrées.",
+        "Reviens lentement à la position de départ en résistant à l'élastique, sans laisser les bras se rapprocher d'un coup.",
+        "Pour plus facile, rapproche les mains sur l'élastique (moins de tension) ; pour plus dur, écarte-les ou monte-le à hauteur d'épaules."
+      ],
+      avoid: "Ne hausse pas les épaules vers les oreilles, ne cambre pas le bas du dos et ne donne pas de coup sec : le mouvement doit être lent et contrôlé, coudes souples plutôt que verrouillés."
+    },
+    pompes: {
+      title: "Pompes",
+      sub: "Poids du corps (sur les genoux, les pieds ou mains sur le banc)",
+      tips: [
+        "Choisis la version qui te permet 10 répétitions propres : mains sur le banc (le plus facile), sur les genoux avec un tapis plié dessous, puis sur les pieds.",
+        "Mains un peu plus larges que les épaules, doigts vers l'avant, corps aligné de la tête aux talons (ou aux genoux), abdos et fessiers serrés.",
+        "Descends lentement (2–3 s) en pliant les coudes à environ 45° du buste, jusqu'à ce que la poitrine approche du sol (ou du banc), bassin ni affaissé ni en l'air.",
+        "Pousse dans toute la paume pour remonter et tendre les bras, en gardant les épaules basses et loin des oreilles.",
+        "Expire en poussant, inspire en descendant ; si les poignets tirent, remonte les mains sur le bord du banc ou ferme légèrement les poings sur le tapis."
+      ],
+      avoid: "Ne laisse pas le bassin s'effondrer ou les fesses monter, ne descends pas le cou vers l'avant et ne verrouille pas les coudes brutalement en haut : réduis la difficulté (genoux ou mains sur le banc) avant de perdre l'alignement."
+    },
+    row: {
+      title: "Rowing unilatéral haltère",
+      sub: "Banc · Haltère 15 kg",
+      tips: [
+        "Place le genou et la main du même côté (opposés au bras qui travaille) sur le banc, bassin calé, dos plat et presque parallèle au sol ; un tapis plié sous le genou si besoin.",
+        "Bras chargé tendu vers le sol, haltère en prise neutre (paume vers le corps), épaule relâchée vers le bas.",
+        "Tire l'haltère vers la hanche en amenant le coude le long du corps vers l'arrière, omoplate serrée, sans faire tourner le buste.",
+        "Marque un court instant en haut, puis redescends lentement (2–3 s) jusqu'à tendre le bras, sans laisser l'épaule s'affaisser vers l'avant.",
+        "Change de bras ; pour plus de stabilité, pose le pied libre un peu en arrière. Si le 15 kg est trop lourd, prends le kettlebell de 8 kg et fais plus de répétitions."
+      ],
+      avoid: "Ne tire pas avec le dos du côté opposé, ne hausse pas l'épaule vers l'oreille et ne balance pas l'haltère avec élan : si le buste pivote ou si tu triches avec les hanches, allège la charge."
+    },
+    floorpress: {
+      title: "Développé au sol (haltère)",
+      sub: "Tapis de sol · Haltère 15 kg",
+      tips: [
+        "Allongé sur le dos sur le tapis, genoux fléchis et pieds à plat ; tiens l'haltère à une main au-dessus de la poitrine, paume tournée vers les pieds.",
+        "L'autre bras peut rester posé au sol ou soutenir le coude pour la stabilité ; serre les abdos et garde le bas du dos au contact du tapis.",
+        "Descends l'haltère lentement en pliant le coude (environ 45° du buste) jusqu'à ce que le haut du bras effleure le sol, sans poser complètement.",
+        "Marque un court instant, puis pousse vers le plafond sans cambrer les lombaires ; expire en poussant.",
+        "Change de bras ; si le mouvement est trop dur, aide-toi de l'autre main pour ramener l'haltère au départ ou fais moins de répétitions par bras."
+      ],
+      avoid: "Ne rebondis pas le coude sur le sol, ne cambre pas le bas du dos pour aller chercher la charge et ne laisse pas le poignet s'effondrer : le poignet reste dans l'axe de l'avant-bras."
+    },
+    ohp: {
+      title: "Développé épaules debout (une main, kettlebell)",
+      sub: "Kettlebell 8 kg (ou 4 kg) · un seul kettlebell, un bras à la fois",
+      tips: [
+        "Un seul kettlebell suffit : debout, pieds largeur de hanches, tiens-le à l'épaule d'un bras (position rack), paume vers soi, coude sous la main, poignet dans l'axe ; l'autre bras reste libre le long du corps.",
+        "Gaine les abdos et les fessiers, côtes basses (sans cambrer), regard droit devant : le buste ne doit ni se pencher ni pivoter quand le bras monte.",
+        "Pousse le kettlebell vers le plafond en tendant le bras, en reculant très légèrement la tête pour ne pas le heurter, puis amène la main au-dessus de l'épaule.",
+        "En haut, bras tendu, épaule active loin de l'oreille ; redescends lentement (2–3 s) jusqu'à la position d'épaule.",
+        "Fais tes 10 répétitions d'un bras puis change de bras (pas besoin d'un deuxième kettlebell) ; si le dos se cambre, réduis la charge (kettlebell 4 kg) ou fais l'exercice assis sur le banc, dos droit."
+      ],
+      avoid: "Ne te penche pas en arrière pour pousser, ne bloque pas ta respiration et ne laisse pas le coude partir vers l'extérieur : le poignet reste au-dessus du coude pendant toute la poussée."
+    },
+    curl: {
+      title: "Curl biceps (une main, haltère ou kettlebell)",
+      sub: "Kettlebell 8 kg, 4 kg ou haltère 15 kg · un bras à la fois",
+      tips: [
+        "Un seul poids suffit (kettlebell de 8 ou 4 kg, ou haltère de 15 kg), un bras à la fois : debout ou assis sur le banc, dos droit, bras tendu le long du corps.",
+        "Prise : paume vers l'épaule pour un curl classique à l'haltère, prise marteau (paume vers soi) au kettlebell ; le poignet reste dans l'axe de l'avant-bras.",
+        "Garde le coude collé au buste et immobile : c'est le seul point de rotation ; monte le poids vers l'épaule sans balancer le buste ni hausser l'épaule.",
+        "Marque un court instant en haut, puis redescends lentement (2–3 s) jusqu'à tendre complètement le bras.",
+        "Fais 12 répétitions par bras au kettlebell de 8 kg (8 à 10 avec l'haltère de 15 kg, plus lourd), puis change de bras ; si le buste se balance, passe au kettlebell de 4 kg."
+      ],
+      avoid: "Ne donne pas d'élan avec les hanches, n'amène pas le coude en avant et ne verrouille pas le coude en bas d'un coup : mieux vaut moins de répétitions et un mouvement propre."
+    },
+    dips: {
+      title: "Dips au banc (triceps)",
+      sub: "Banc · Poids du corps",
+      tips: [
+        "Assieds-toi au bord du banc, mains à plat sur le bord (doigts vers l'avant), puis avance le bassin devant le banc, pieds à plat sur le tapis, genoux fléchis.",
+        "Garde les épaules basses et le buste proche du banc, bras tendus au départ, mains largeur d'épaules.",
+        "Plie les coudes vers l'arrière en descendant, buste droit (ou très légèrement penché), jusqu'à environ 90° de flexion.",
+        "Pousse dans les paumes pour tendre les bras, sans hausser les épaules ; expire en remontant.",
+        "Pour faciliter : rapproche les pieds du banc ou réduis l'amplitude ; pour durcir : éloigne les talons ou pose l'haltère de 15 kg sur les cuisses."
+      ],
+      avoid: "Ne descends pas bas avec les épaules qui remontent vers les oreilles, ne laisse pas les coudes s'ouvrir à 90° sur les côtés et ne donne pas de coups : si tu sens l'avant de l'épaule, réduis l'amplitude."
+    },
+    planche: {
+      title: "Planche sur les avant-bras",
+      sub: "Tapis de sol · 30 à 45 s",
+      tips: [
+        "Sur le tapis, avant-bras au sol, coudes juste sous les épaules, mains à plat ou poings fermés.",
+        "Pieds largeur de hanches, corps aligné de la tête aux talons : gaine les abdos, serre les fessiers et pousse le sol avec les avant-bras.",
+        "Garde la tête dans l'alignement, regard vers le sol, épaules loin des oreilles.",
+        "Respire avec des petits souffles réguliers pendant les 30 à 45 secondes, sans bloquer.",
+        "Si le bassin s'affaisse, écourte la série (20 s) ou pose les genoux sur le tapis : mieux vaut court et propre que long et mal aligné."
+      ],
+      avoid: "Ne laisse pas le bassin s'affaisser ni monter vers le plafond, ne creuse pas le bas du dos et ne bloque pas ta respiration."
+    },
+    deadbug: {
+      title: "Dead bug",
+      sub: "Tapis de sol · 8 répétitions par côté",
+      tips: [
+        "Allongé sur le dos sur le tapis, bras tendus vers le plafond, genoux fléchis à 90° au-dessus des hanches, bas du dos plaqué au sol.",
+        "Gaine les abdos (comme pour amener le nombril vers le sol) : le bas du dos ne décolle jamais.",
+        "Tends lentement un bras derrière la tête et la jambe opposée vers l'avant, sans les poser, jusqu'à frôler le sol si ton dos reste plaqué.",
+        "Reviens à la position de départ en contrôlant, puis fais l'autre côté : une répétition = un côté.",
+        "Respire en soufflant pendant l'extension ; si le dos se creuse, réduis l'amplitude des jambes ou ne tends qu'une jambe à la fois."
+      ],
+      avoid: "Ne laisse pas les lombaires se décoller du sol, ne pose pas les pieds au sol et ne va pas vite : la lenteur et le contact du dos au tapis font tout le travail."
+    },
+    crunch: {
+      title: "Crunch inversé",
+      sub: "Tapis de sol · 2 × 12",
+      tips: [
+        "Allongé sur le dos sur le tapis, bras le long du corps ou mains sous le bas du dos, jambes fléchies, pieds décollés ou talons au sol.",
+        "Gaine les abdos, puis ramène les genoux vers la poitrine en enroulant le bassin : le bas du dos se décolle légèrement, les bras restent au sol.",
+        "Marque 1 seconde en haut en serrant les abdos, sans utiliser d'élan avec les jambes.",
+        "Redescends lentement (2–3 s) en contrôlant, sans poser complètement les pieds pour garder la tension.",
+        "Expire en enroulant le bassin, inspire en redescendant ; plus les genoux sont fléchis, plus c'est facile."
+      ],
+      avoid: "Ne balance pas les jambes pour monter, ne tire pas sur la nuque et ne creuse pas le bas du dos : si le ventre se gonfle ou si le bassin part en arrière, réduis l'amplitude."
     }
   };
 
